@@ -19,6 +19,16 @@ from external_api import (
 )
 from schemas import BookCreate, BookResponse, ExternalBook, ReviewCreate, ReviewResponse, WeatherResponse
 
+import os 
+from dotenv import load_dotenv
+
+load_dotenv()
+
+GOOGLE_BOOKS_API_KEY = os.getenv("GOOGLE_BOOKS_API_KEY")
+if not GOOGLE_BOOKS_API_KEY:
+    print("경고: GOOGLE_BOOKS_API_KEY가 설정되지 않았습니다. .env 파일을 확인하세요.")
+
+
 app = FastAPI()
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
