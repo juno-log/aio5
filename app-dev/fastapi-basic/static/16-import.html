@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>검색 결과 담기</title></head>
+<body>
+  <h1>외부 검색 후 내 목록에 담기</h1>
+  <input id="keyword" placeholder="검색어">
+  <button id="searchBtn">검색</button>
+  <p id="msg"></p>
+  <ul id="external"></ul>
+
+  <h2>내 도서 목록</h2>
+  <ul id="mine"></ul>
+
+  <script>
+    async function loadMine() {
+      const books = await (await fetch("/books")).json();
+      const ul = document.getElementById("mine");
+      ul.innerHTML = "";
+      for (const b of books) {
+        const li = document.createElement("li");
+        li.textContent = b.id + ". " + b.title + " - " + b.author;
+        ul.appendChild(li);
+      }
+    }
+
+    async function importBook(book) {
+      const res = await fetch("/books/from-external", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(book)
+      });
+      const msg = document.getElementById("msg");
+      if (res.status === 201) {
+        msg.textContent = "담기 완료";
+        loadMine();
+      } else if (res.status === 409) {
+        msg.textContent = "이미 등록된 도서입니다";
+      } else {
+        msg.textContent = "실패 (상태 " + res.status + ")";
+      }
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", async () => {
+      const kw = document.getElementById("keyword").value.trim();
+      const msg = document.getElementById("msg");
+      const ul = document.getElementById("external");
+      ul.replaceChildren();
+      if (!kw) {
+        msg.textContent = "검색어를 입력하세요.";
+        return;
+      }
+      let data;
+      try {
+        const response = await fetch("/books/external?keyword=" + encodeURIComponent(kw));
+        data = await response.json();
+        if (!response.ok) {
+          msg.textContent = data.detail || "도서 검색에 실패했습니다.";
+          return;
+        }
+      } catch {
+        msg.textContent = "도서 검색에 실패했습니다.";
+        return;
+      }
+      msg.textContent = data.length ? "" : "검색 결과가 없습니다.";
+      for (const b of data) {
+        const li = document.createElement("li");
+        li.textContent = b.title + " ";
+        const btn = document.createElement("button");
+        btn.textContent = "담기";
+        btn.addEventListener("click", () => importBook(b));
+        li.appendChild(btn);
+        ul.appendChild(li);
+      }
+    });
+
+    loadMine();
+  </script>
+</body>
+</html>

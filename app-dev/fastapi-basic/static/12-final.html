@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>도서 등록 및 검색</title></head>
+<body>
+  <h1>도서 등록 (통합)</h1>
+  <form id="bookForm">
+    <label>제목 <input id="title" name="title"></label>
+    <label>저자 <input id="author" name="author"></label>
+    <label>연도 <input id="year" name="year" type="number" step="any"></label>
+    <button id="saveBtn">등록</button>
+  </form>
+  <p id="msg" role="status"></p>
+
+  <h2>도서 목록과 검색</h2>
+  <form id="searchForm">
+    <label>제목 키워드 <input id="keyword" name="keyword"></label>
+    <button type="submit">검색</button>
+  </form>
+  <p id="listStatus" role="status"></p>
+  <ul id="list"></ul>
+
+  <script>
+    const bookForm = document.getElementById("bookForm");
+    const saveBtn = document.getElementById("saveBtn");
+    const searchForm = document.getElementById("searchForm");
+    const list = document.getElementById("list");
+    const listStatus = document.getElementById("listStatus");
+    let activeKeyword = "";
+    let listRequest;
+
+    async function loadList() {
+      listRequest?.abort();
+      const request = new AbortController();
+      listRequest = request;
+      const params = new URLSearchParams({ keyword: activeKeyword });
+      const url = activeKeyword ? "/books/search?" + params : "/books";
+
+      listStatus.textContent = "불러오는 중…";
+      list.replaceChildren();
+      try {
+        const response = await fetch(url, { signal: request.signal });
+        if (!response.ok) {
+          throw new Error("도서 목록 요청 실패");
+        }
+        const books = await response.json();
+        if (request.signal.aborted) {
+          return;
+        }
+        for (const book of books) {
+          const item = document.createElement("li");
+          item.textContent = book.id + ". " + book.title + " - " + book.author;
+          list.appendChild(item);
+        }
+        listStatus.textContent = books.length ? "결과 " + books.length + "건" : "일치하는 도서가 없습니다.";
+      } catch {
+        if (!request.signal.aborted) {
+          listStatus.textContent = "도서 목록을 불러오지 못했습니다.";
+        }
+      }
+    }
+
+    function showMessage(text, isError) {
+      const message = document.getElementById("msg");
+      message.textContent = text;
+      message.style.color = isError ? "red" : "green";
+    }
+
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      activeKeyword = searchForm.elements.keyword.value.trim();
+      loadList();
+    });
+
+    bookForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (saveBtn.disabled) {
+        return;
+      }
+      saveBtn.disabled = true;
+      saveBtn.textContent = "등록 중…";
+      const fields = bookForm.elements;
+      const payload = {
+        title: fields.title.value,
+        author: fields.author.value,
+        year: fields.year.value === "" ? null : Number(fields.year.value)
+      };
+
+      try {
+        const response = await fetch("/books", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+
+        if (response.status === 201) {
+          showMessage("등록 완료: " + data.title, false);
+          bookForm.reset();
+          loadList();
+        } else if (response.status === 409) {
+          showMessage("중복: " + data.detail, true);
+        } else if (response.status === 422) {
+          const messages = data.detail.map(error => error.loc.join(".") + " " + error.msg);
+          showMessage("입력 오류: " + messages.join(" / "), true);
+        } else {
+          showMessage("알 수 없는 오류 (상태 " + response.status + ")", true);
+        }
+      } catch {
+        showMessage("서버에 연결할 수 없습니다.", true);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "등록";
+      }
+    });
+
+    loadList();
+  </script>
+</body>
+</html>

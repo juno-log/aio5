@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>동시 검색</title></head>
+<body>
+  <h1>여러 키워드 동시 검색</h1>
+  <input id="keywords" value="python,fastapi,django,flask" size="40">
+  <button id="btn">동시 검색</button>
+  <p id="elapsed"></p>
+  <div id="result"></div>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", async () => {
+      const kw = document.getElementById("keywords").value;
+      const elapsed = document.getElementById("elapsed");
+      const box = document.getElementById("result");
+      elapsed.textContent = "검색 중...";
+      box.innerHTML = "";
+
+      let data;
+      try {
+        const response = await fetch("/books/external/multi?keywords=" + encodeURIComponent(kw));
+        data = await response.json();
+        if (!response.ok) {
+          elapsed.textContent = data.detail || "동시 검색에 실패했습니다.";
+          return;
+        }
+      } catch {
+        elapsed.textContent = "동시 검색에 실패했습니다.";
+        return;
+      }
+
+      elapsed.textContent = "서버 처리 시간: " + data.elapsed_seconds + "초";
+      for (const r of data.results) {
+        const h = document.createElement("h3");
+        h.textContent = r.keyword;
+        const ul = document.createElement("ul");
+        for (const t of r.titles) {
+          const li = document.createElement("li");
+          li.textContent = t;
+          ul.appendChild(li);
+        }
+        box.appendChild(h);
+        box.appendChild(ul);
+      }
+    });
+  </script>
+</body>
+</html>

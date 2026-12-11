@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>검색 (오류 처리)</title></head>
+<body>
+  <h1>외부 검색 (오류 처리)</h1>
+  <input id="keyword" placeholder="검색어">
+  <label><input id="fallback" type="checkbox"> 실패 시 예비 데이터 사용</label>
+  <button id="btn">검색</button>
+  <p id="msg"></p>
+  <ul id="list"></ul>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", async () => {
+      const kw = document.getElementById("keyword").value;
+      const useFallback = document.getElementById("fallback").checked;
+      const msg = document.getElementById("msg");
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      msg.textContent = "검색 중...";
+      msg.style.color = "black";
+
+      const url = "/books/external?keyword=" + encodeURIComponent(kw)
+        + "&fallback=" + useFallback;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (res.status === 504) {
+        msg.style.color = "red";
+        msg.textContent = "외부 서비스 응답이 늦습니다. 잠시 후 다시 시도하세요.";
+      } else if (res.status === 502) {
+        msg.style.color = "red";
+        msg.textContent = "외부 서비스에 연결할 수 없습니다.";
+      } else if (res.ok) {
+        msg.style.color = "green";
+        msg.textContent = "결과 " + data.length + "건";
+        for (const b of data) {
+          const li = document.createElement("li");
+          li.textContent = b.title;
+          list.appendChild(li);
+        }
+      } else {
+        msg.style.color = "red";
+        msg.textContent = "오류 (상태 " + res.status + ")";
+      }
+    });
+  </script>
+</body>
+</html>
