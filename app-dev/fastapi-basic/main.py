@@ -22,6 +22,7 @@ from schemas import BookCreate, BookResponse, ExternalBook, ReviewCreate, Review
 tags_metadata = [
     {"name": "도서", "description": "도서 등록, 조회, 검색"},
     {"name": "외부 연동", "description": "Google Books와 날씨 API 연동"},
+    {"name": "응답 지연", "description": "대기 시간이 있거나 여러 외부 요청을 보내는 API"},
     {"name": "시스템", "description": "서버 상태 확인"},
 ]
 
@@ -209,7 +210,7 @@ def list_reviews(book_id: int):
     return [review for review in reviews if review["book_id"] == book_id]
 
 
-@app.get("/slow-async", tags=["학습용"], summary="비동기 대기 실습")
+@app.get("/slow-async", tags=["학습용", "응답 지연"], summary="비동기 대기 실습", include_in_schema=False)
 async def slow_async():
     """
     `asyncio.sleep`으로 3초간 기다린 뒤 완료 메시지를 반환합니다.
@@ -220,7 +221,7 @@ async def slow_async():
     return {"type": "async", "message": "3초 대기 완료"}
 
 
-@app.get("/slow-block", tags=["학습용"], summary="동기 대기 실습")
+@app.get("/slow-block", tags=["학습용", "응답 지연"], summary="동기 대기 실습", include_in_schema=False)
 async def slow_block():
     """
     `time.sleep`으로 이벤트 루프를 3초간 차단한 뒤 완료 메시지를 반환합니다.
@@ -242,7 +243,7 @@ def external_http_error(error: Exception) -> HTTPException:
     return HTTPException(status_code=502, detail="외부 API에 연결할 수 없습니다")
 
 
-@app.get("/weather/raw", tags=["외부 연동"], summary="날씨 원본 응답 조회")
+@app.get("/weather/raw", tags=["외부 연동"], summary="날씨 원본 응답 조회", deprecated=True)
 async def weather_raw():
     """
     외부 날씨 API의 원본 응답을 반환합니다.
@@ -297,7 +298,7 @@ async def search_external_books(
         raise external_http_error(exc) from None
 
 
-@app.get("/books/external/multi", tags=["외부 연동"], summary="외부 도서 다중 검색")
+@app.get("/books/external/multi", tags=["외부 연동", "응답 지연"], summary="외부 도서 다중 검색")
 async def search_multi(keywords: str = "python,fastapi,django"):
     """
     여러 검색어의 외부 도서 검색 결과와 소요 시간을 반환합니다.
