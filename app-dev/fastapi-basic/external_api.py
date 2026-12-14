@@ -1,11 +1,6 @@
-import asyncio
-import json
-import os
+import asyncio, json, os, httpx
 from pathlib import Path
-
-import httpx
 from dotenv import load_dotenv
-
 from schemas import ExternalBook, WeatherResponse
 
 APP_DIR = Path(__file__).resolve().parent

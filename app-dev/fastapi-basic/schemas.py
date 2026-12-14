@@ -48,7 +48,7 @@ class WeatherResponse(BaseModel):
     temperature: float
     time: str
 
-
+#google books 도서검색
 class ExternalBook(BaseModel):
     title: str
     authors: list[str] = Field(default_factory=list)
