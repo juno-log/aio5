@@ -19,7 +19,20 @@ from external_api import (
 )
 from schemas import BookCreate, BookResponse, ExternalBook, ReviewCreate, ReviewResponse, WeatherResponse
 
-app = FastAPI()
+tags_metadata = [
+    {"name": "도서", "description": "도서 등록, 조회, 검색"},
+    {"name": "외부 연동", "description": "Google Books와 날씨 API 연동"},
+    {"name": "시스템", "description": "서버 상태 확인"},
+]
+
+app = FastAPI(
+     openapi_tags=tags_metadata,
+     title="도서 관리 API",
+     description="도서를 등록·조회하고 외부 검색으로 정보를 가져오는 API",
+     version="1.0.0",
+     contact={"name": "홍길동", "email": "hong@example.com"},
+)
+
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
 books = [
@@ -30,27 +43,27 @@ books = [
     {"id": 5, "title": "FastAPI로 배우는 백엔드", "author": "이영희", "year": 2024},
 ]
 
-@app.get("/")
+@app.get("/", tags=["시스템"])
 def read_root():
     return {"message": "FastAPI 첫 서버"}
 
 
-@app.get("/health")
+@app.get("/health", tags=["시스템"])
 def health():
     # print("hello")
     return {"status": "ok"}
 
 
-@app.get("/info")
+@app.get("/info", tags=["시스템"])
 def info():
     return {"name": "도서 관리 API", "version": "0.1.0"}
 
 # 경로 파라미터(Path Parameter)
-@app.get("/books", response_model=list[BookResponse])
+@app.get("/books",response_model=list[BookResponse], tags=["도서"])
 def list_books():
     return books
 
-@app.get("/books/{book_id:int}", response_model=BookResponse)
+@app.get("/books/{book_id:int}", response_model=BookResponse, tags=["도서"])
 def read_book(book_id: int):
     for book in books:
         if book["id"] == book_id:
@@ -58,7 +71,7 @@ def read_book(book_id: int):
     raise HTTPException(status_code=404, detail="도서를 찾을 수 없습니다")
 
 # 쿼리 파라미터(Query Parameter)
-@app.get("/books/search")
+@app.get("/books/search", tags=["도서"])
 def search_books(keyword: str = ""):
     if not keyword:
         return books
@@ -69,7 +82,7 @@ def search_books(keyword: str = ""):
     #     if keyword in b['title']:
     #         result.append(b)
 
-@app.get("/books/filter")
+@app.get("/books/filter", tags=["도서"])
 def filter_books(author: str = "", sort: str = ""):
     result = books
     if author:
@@ -84,7 +97,7 @@ def filter_books(author: str = "", sort: str = ""):
     return result
 
 
-@app.get("/books/page")
+@app.get("/books/page", tags=["도서"])
 def page_books(skip: int = 0, limit: int = 2):
     return books[skip: skip + limit]
 
@@ -93,7 +106,7 @@ record_lock = Lock()
 reviews = []
 
 
-@app.post("/books", response_model=BookResponse, status_code=status.HTTP_201_CREATED)
+@app.post("/books", response_model=BookResponse, status_code=status.HTTP_201_CREATED, tags=["도서"])
 def create_book(book: BookCreate):
     with record_lock:
         if any(existing["title"] == book.title for existing in books):
@@ -104,7 +117,7 @@ def create_book(book: BookCreate):
     return new_book
 
 
-@app.post("/reviews", response_model=ReviewResponse, status_code=status.HTTP_201_CREATED)
+@app.post("/reviews", response_model=ReviewResponse, status_code=status.HTTP_201_CREATED,  tags=["도서"])
 def create_review(review: ReviewCreate):
     read_book(review.book_id)
     with record_lock:
@@ -114,7 +127,7 @@ def create_review(review: ReviewCreate):
     return new_review
 
 
-@app.get("/books/{book_id:int}/reviews", response_model=list[ReviewResponse])
+@app.get("/books/{book_id:int}/reviews", response_model=list[ReviewResponse], tags=["도서"])
 def list_reviews(book_id: int):
     read_book(book_id)
     return [review for review in reviews if review["book_id"] == book_id]
@@ -143,7 +156,7 @@ def external_http_error(error: Exception) -> HTTPException:
     return HTTPException(status_code=502, detail="외부 API에 연결할 수 없습니다")
 
 
-@app.get("/weather/raw")
+@app.get("/weather/raw", tags=["외부 연동"])
 async def weather_raw():
     try:
         return await fetch_weather_raw()
@@ -151,7 +164,7 @@ async def weather_raw():
         raise external_http_error(exc) from None
 
 
-@app.get("/weather", response_model=WeatherResponse)
+@app.get("/weather", response_model=WeatherResponse, tags=["외부 연동"])
 async def weather(
     latitude: float = Query(default=36.8, ge=-90, le=90),
     longitude: float = Query(default=127.1, ge=-180, le=180),
@@ -162,7 +175,7 @@ async def weather(
         raise external_http_error(exc) from None
 
 
-@app.get("/books/external", response_model=list[ExternalBook])
+@app.get("/books/external", response_model=list[ExternalBook], tags=["외부 연동"])
 async def search_external_books(
     keyword: str = Query(min_length=1, pattern=r"\S"),
     limit: int = Query(default=5, ge=1, le=40),
@@ -176,7 +189,7 @@ async def search_external_books(
         raise external_http_error(exc) from None
 
 
-@app.get("/books/external/multi")
+@app.get("/books/external/multi", tags=["외부 연동"])
 async def search_multi(keywords: str = "python,fastapi,django"):
     words = [word.strip() for word in keywords.split(",") if word.strip()]
     start = time.perf_counter()
@@ -187,7 +200,7 @@ async def search_multi(keywords: str = "python,fastapi,django"):
     return {"elapsed_seconds": round(time.perf_counter() - start, 2), "results": results}
 
 
-@app.post("/books/from-external", response_model=BookResponse, status_code=status.HTTP_201_CREATED)
+@app.post("/books/from-external", response_model=BookResponse, status_code=status.HTTP_201_CREATED, tags=["외부 연동"])
 def create_from_external(book: ExternalBook):
     year_text = book.published_date[:4]
     year = int(year_text) if year_text.isascii() and year_text.isdigit() else 2000
