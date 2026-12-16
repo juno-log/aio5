@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Any
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -61,6 +62,21 @@ class BookCreate(BaseModel):
         return list(dict.fromkeys(value))
 
 
+class BookUpdate(BookCreate):
+    title: str | None = Field(default=None, min_length=1, max_length=100, description="수정할 도서 제목")
+    author: str | None = Field(default=None, min_length=1, max_length=50, description="수정할 도서 저자")
+    year: int | None = Field(default=None, ge=1900, le=2100, description="수정할 출판 연도")
+    tags: list[str] | None = Field(default=None, description="교체할 도서 태그")
+    publisher: Publisher | None = Field(default=None, description="교체할 출판사 정보")
+
+    @field_validator("title", "author", "year", "tags", mode="before")
+    @classmethod
+    def reject_null(cls, value):
+        if value is None:
+            raise ValueError("이 필드는 null로 비울 수 없습니다")
+        return value
+
+
 class BookResponse(BookCreate):
     id: int = Field(description="도서 ID", examples=[42])
 
@@ -95,3 +111,9 @@ class ReviewCreate(BaseModel):
 
 class ReviewResponse(ReviewCreate):
     id: int = Field(description="리뷰 ID", examples=[7])
+
+class ErrorResponse(BaseModel):
+    status: int = Field(description="HTTP 상태 코드", examples=[404])
+    code: str = Field(description="오류 코드", examples=["NOT_FOUND"])
+    message: str = Field(description="오류 메시지", examples=["도서를 찾을 수 없습니다"])
+    detail: Any = Field(default=None, description="추가 오류 정보")
