@@ -1,0 +1,7 @@
+{
+    "terminal.integrated.env.windows":  {
+                                            "UV_PYTHON":  null,
+                                            "UV_NO_PROJECT":  null,
+                                            "UV_CACHE_DIR":  null
+                                        }
+}
