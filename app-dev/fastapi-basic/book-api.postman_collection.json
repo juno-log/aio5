@@ -374,7 +374,7 @@
                         }
                       ],
                       "cookie": [],
-                      "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+                      "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
                     }
                   ]
                 }
@@ -392,8 +392,8 @@
                       "    pm.response.to.have.status(404);",
                       "});",
                       "",
-                      "pm.test(\"오류 메시지가 있다\", function () {",
-                      "    pm.expect(pm.response.json().detail).to.be.a(\"string\");",
+                      "pm.test(\"오류 코드가 NOT_FOUND이다\", function () {",
+                      "    pm.expect(pm.response.json().code).to.eql(\"NOT_FOUND\");",
                       "});"
                     ]
                   }
@@ -525,7 +525,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+                  "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
                 }
               ]
             }
@@ -639,7 +639,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+                  "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
                 }
               ]
             }
@@ -765,7 +765,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+                  "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
                 }
               ]
             }
@@ -891,7 +891,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+                  "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
                 }
               ]
             }
@@ -1011,7 +1011,7 @@
                         }
                       ],
                       "cookie": [],
-                      "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+                      "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
                     }
                   ]
                 }
@@ -1146,7 +1146,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+                  "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
                 }
               ]
             }
@@ -1322,7 +1322,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+                  "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
                 }
               ]
             }
@@ -1593,7 +1593,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+              "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
             }
           ]
         }
@@ -1765,7 +1765,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+              "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
             }
           ]
         }
@@ -1951,7 +1951,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
+              "body": "{\n  \"status\": 422,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"입력값이 올바르지 않습니다\",\n  \"detail\": [\n    {\n      \"loc\": [\n        1348,\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"string\",\n        \"string\"\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}"
             }
           ]
         }
