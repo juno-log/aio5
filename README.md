@@ -4,7 +4,6 @@
 <p align="center">
   <a href="python-basic/">Python 실습</a> ·
   <a href="app-dev/fastapi-basic/">FastAPI 도서 API</a> ·
-  <a href="https://github.com/juno-log/git-basic">GitHub 실습</a>
 </p>
 
 ---
