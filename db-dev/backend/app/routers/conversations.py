@@ -28,7 +28,7 @@ router = APIRouter(prefix="/conversations", tags=["conversations"])
 #   · 없으면 404 "사용자를 찾을 수 없습니다"
 @router.post("", response_model=ConversationOut, status_code=201)
 def create_conversation(payload: ConversationCreate):
-    user = supabase.table("users").select("id").eq("id", str(payload.user_id)).execute()
+    user = supabase.table("profiles").select("id").eq("id", str(payload.user_id)).execute()
     if not user.data:
         raise HTTPException(status_code=404, detail="사용자를 찾을 수 없습니다")
 

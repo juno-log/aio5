@@ -18,22 +18,22 @@ from pydantic import BaseModel, EmailStr, Field
 # ── 사용자 ────────────────────────────────────────────────────────
 # TODO 1. UserCreate  — email(EmailStr), username(2~30자)
 # 사용자 등록(생성용)
-class UserCreate(BaseModel):
-    email: EmailStr
-    username: str = Field(min_length=2, max_length=30)
+# class UserCreate(BaseModel):
+#     email: EmailStr
+#     username: str = Field(min_length=2, max_length=30)
 
 # TODO 2. UserUpdate  — username 만
 # 사용자 정보 수정 - 닉네임만 수정가능
-class UserUpdate(BaseModel):
-    username: str = Field(min_length=2, max_length=30)
+# class UserUpdate(BaseModel):
+#     username: str = Field(min_length=2, max_length=30)
 
 
 # TODO 3. UserOut     — id(UUID), email, username, created_at(datetime)
-class UserOut(BaseModel):
-    id: UUID
-    email: str
-    username: str
-    created_at: datetime
+# class UserOut(BaseModel):
+#     id: UUID
+#     email: str
+#     username: str
+#     created_at: datetime
 
 # ── 대화 ──────────────────────────────────────────────────────────
 # TODO 4. ConversationCreate — user_id(UUID), title(1~100자)
@@ -54,7 +54,7 @@ class ConversationUpdate(BaseModel):
 # 주의: role 은 Literal 로 값을 고정한다. str 로 두면 'robot' 같은 값이 그대로 통과한다.
 # TODO 6. MessageCreate — role(Literal), content(1자 이상)
 class MessageCreate(BaseModel):
-    role: Literal["user", "assistant"]
+    role: Literal["user", "assistant","system"]
     content: str = Field(min_length=1)
 # TODO 7. MessageOut    — id, conversation_id, role, content, created_at
 class MessageOut(BaseModel):
@@ -63,3 +63,33 @@ class MessageOut(BaseModel):
     role: str
     content: str
     created_at: datetime
+
+# ------------------- 회원가입
+
+class SignupRequest(BaseModel):
+    email: str
+    password: str
+
+class TokenResponse(BaseModel):
+    access_token: str | None
+    user_id: str
+    email: str
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+# ------------------- profile
+class ProfileResponse(BaseModel):
+    id: UUID
+    username: str
+    created_at: datetime
+
+class ProfileUpdate(BaseModel):
+    username:str = Field(min_length=2, max_length=30)
+
+# -------------------- my conversation
+class MyConversationCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=100)
+
+
